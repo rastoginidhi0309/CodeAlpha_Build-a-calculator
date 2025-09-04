@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 2: Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f1115;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .calculator {
+      background: #141824;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.4);
+      width: 320px;
+    }
+    .display {
+      background: #0b0e14;
+      color: #0ff0fc;
+      font-size: 2rem;
+      padding: 15px;
+      border-radius: 12px;
+      text-align: right;
+      margin-bottom: 15px;
+      overflow-x: auto;
+    }
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    button {
+      padding: 18px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #1f2330;
+      color: #fff;
+      transition: background .2s;
+    }
+    button:hover {
+      background: #2a2f40;
+    }
+    .operator { background: #6aa1ff; }
+    .equals { background: #9b7bff; grid-column: span 2; }
+    .clear { background: #e74c3c; }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div id="display" class="display">0</div>
+    <div class="buttons">
+      <button class="clear">C</button>
+      <button class="operator">/</button>
+      <button class="operator">*</button>
+      <button class="operator">-</button>
+
+      <button>7</button>
+      <button>8</button>
+      <button>9</button>
+      <button class="operator">+</button>
+
+      <button>4</button>
+      <button>5</button>
+      <button>6</button>
+      <button>.</button>
+
+      <button>1</button>
+      <button>2</button>
+      <button>3</button>
+      <button class="equals">=</button>
+
+      <button style="grid-column: span 2;">0</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById("display");
+    let currentInput = "";
+
+    function updateDisplay(value) {
+      display.textContent = value || "0";
+    }
+
+    function handleInput(value) {
+      if (value === "C") {
+        currentInput = "";
+      } else if (value === "=") {
+        try {
+          currentInput = eval(currentInput).toString();
+        } catch {
+          currentInput = "Error";
+        }
+      } else {
+        currentInput += value;
+      }
+      updateDisplay(currentInput);
+    }
+
+    // Button click events
+    document.querySelectorAll("button").forEach(btn => {
+      btn.addEventListener("click", () => handleInput(btn.textContent));
+    });
+
+    // Keyboard support
+    window.addEventListener("keydown", (e) => {
+      if (e.key.match(/[0-9]/) || ["+", "-", "*", "/", "."].includes(e.key)) {
+        handleInput(e.key);
+      } else if (e.key === "Enter") {
+        handleInput("=");
+      } else if (e.key === "Backspace") {
+        currentInput = currentInput.slice(0, -1);
+        updateDisplay(currentInput);
+      } else if (e.key.toLowerCase() === "c") {
+        handleInput("C");
+      }
+    });
+  </script>
+</body>
+</html>
